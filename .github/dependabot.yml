@@ -4,6 +4,13 @@ updates:
     directory: /src-tauri
     schedule:
       interval: monthly
+    # The tauri crate and @tauri-apps/* must share a minor version
+    # (scripts/check-versions.cjs), and Dependabot can't group across
+    # ecosystems, so a minor bump would arrive as two PRs that each fail CI.
+    # Bump those minors by hand on both sides; patches still come through.
+    ignore:
+      - dependency-name: tauri
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
     groups:
       cargo-minor:
         patterns: ['*']
@@ -13,6 +20,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # See the cargo entry: Tauri minors are bumped by hand on both sides.
+    ignore:
+      - dependency-name: '@tauri-apps/*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
     groups:
       npm-minor:
         patterns: ['*']

@@ -14,6 +14,7 @@ Run them all before committing. CI runs tests, clippy and the frontend build on 
 
 ## Conventions that differ from defaults
 - The version lives in `src-tauri/Cargo.toml` and `package.json` only; `tauri.conf.json` has none on purpose. CI fails when the two differ.
+- The `tauri` crate and `@tauri-apps/*` must share a minor version (`scripts/check-versions.cjs`). Dependabot ignores their minor and major bumps, so bump both sides by hand in one PR. A security fix that needs a Tauri minor still raises a Dependabot alert and fails the weekly audit; it just gets no automatic PR.
 - Every Stash query goes through `build_variables()` in `stash.rs`, which merges pagination, the minimum-resolution filter and the random seed into the user's filter JSON. Don't assemble GraphQL variables anywhere else.
 - `src/lib/types.ts` mirrors the Rust `Settings` struct by hand. Change both together.
 - The API key is optional (Stash has no login by default): `is_configured` needs only a URL, and no `ApiKey` header is sent when the key is blank. `save_settings` stores the URL as `normalize_stash_url` returns it.
